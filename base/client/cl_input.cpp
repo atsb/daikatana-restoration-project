@@ -329,6 +329,8 @@ static void CL_FinishMove (usercmd_t *cmd)
 //
 // figure button bits
 //	
+	if (in_attack.state & 2)
+		IN_GamepadRumble(0.16f, 0.48f, 75);
 	if ( in_attack.state & 3 )
 		cmd->buttons |= BUTTON_ATTACK;
 	in_attack.state &= ~2;

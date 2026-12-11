@@ -1304,6 +1304,8 @@ void CL_ParseFrame (void)
 	int			len;
 	frame_t		*old;
 
+	const bool hadFrame = cl.frame.valid && cls.state == ca_active;
+	const int previousHealth = cl.frame.playerstate.stats[STAT_HEALTH];
 	memset (&cl.frame, 0, sizeof(cl.frame));
 
 	cl.frame.serverframe = MSG_ReadLong (&net_message);
@@ -1392,6 +1394,9 @@ void CL_ParseFrame (void)
 
 	if (cl.frame.valid)
 	{
+		int damage = previousHealth - cl.frame.playerstate.stats[STAT_HEALTH];
+		if (hadFrame && damage > 0)
+			IN_GamepadRumble(0.35f + damage * 0.025f, 0.2f, 160);
 		// getting a valid frame message ends the connection process
 		if (cls.state != ca_active)
 		{

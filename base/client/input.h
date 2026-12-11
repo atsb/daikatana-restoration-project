@@ -2,6 +2,8 @@
 
 struct SDL_Window;
 
+const char *IN_GamepadKeyName(int key);
+void IN_GamepadRumble(float low, float high, unsigned duration);
 void IN_Init (void);
 void IN_Shutdown (void);
 void IN_Commands (void);

@@ -252,6 +252,7 @@ typedef enum
 	KCC_WEAPON_SELECT_5,
 	KCC_WEAPON_SELECT_6,
 	KCC_WEAPON_SELECT_7,
+    KCC_OPEN_MENU,
 
     KCC_NUM_COMMANDS
 } key_config_command;
@@ -354,6 +355,7 @@ class CMenu {
 //class for the main menu with the 14 buttons.
 class CMenuMain : public CMenu {
   public:
+    bool InJoystickMenu() const { return selection == DKMB_JOYSTICK; }
     CMenuMain();
     ~CMenuMain();
 
@@ -642,7 +644,6 @@ protected:
 	cvar_t *joy_yawsensitivity;		
 
 	void TopIndex(int32 index);
-	void PositionCommandHilight(int32 index);
 	void SelectCommand(int32 index);
 	const char *FindBinding();
 	void SetThreshold();
@@ -655,23 +656,20 @@ protected:
 	buffer64 joy_binding;
 	int32 selection;
 
-    //box for command list
-    CInterfaceBox command_box;
-    //box for command list hilight
-    CInterfaceBox command_hilight_box;
-    //up and down buttons for command box.
     CInterfaceButton command_up;
     CInterfaceButton command_down;
 
+	enum { visible_commands = 7 };
+    CInterfaceButton action_buttons[visible_commands];
+    CInterfaceButton select_control;
+    CInterfaceButton rumble_button;
+    CInterfaceButton sticks_button;
 	CInterfaceButtonRadio use_joystick;
 	CInterfacePicker pick_axis;
 
 	CInterfaceSlider threshold_slider;
 	CInterfaceSlider sensitivity_slider;
 
-    int32 HitCommand(int32 norm_x, int32 norm_y);
-    int32 command_hilight;
-    hilight_delay_control command_list_delay;
 
 	cvar_t *in_initjoy;
 	cvar_t *in_joystick;

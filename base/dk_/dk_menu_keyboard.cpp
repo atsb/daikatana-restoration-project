@@ -223,7 +223,8 @@ CMenuSubKeyboard::CMenuSubKeyboard()
 	bindings[KCC_STEP_LEFT]			= new command_binding((const char *)tongue_menu[T_MENU_KCC_STEP_LEFT],		"+moveleft");
 	bindings[KCC_STEP_RIGHT]		= new command_binding((const char *)tongue_menu[T_MENU_KCC_STEP_RIGHT],		"+moveright");
 	bindings[KCC_ATTACK]			= new command_binding((const char *)tongue_menu[T_MENU_KCC_ATTACK],			"+attack");
-	bindings[KCC_OPERATE]			= new command_binding((const char *)tongue_menu[T_MENU_KCC_OPERATE],		"+use");  // 3.17 dsn
+	bindings[KCC_OPEN_MENU] = new command_binding("Open menu", "menu_main");
+    bindings[KCC_OPERATE]			= new command_binding((const char *)tongue_menu[T_MENU_KCC_OPERATE],		"+use");  // 3.17 dsn
 	bindings[KCC_UP_JUMP]			= new command_binding((const char *)tongue_menu[T_MENU_KCC_UP_JUMP],		"+moveup");
 	bindings[KCC_DOWN_CROUCH]		= new command_binding((const char *)tongue_menu[T_MENU_KCC_DOWN_CROUCH],	"+movedown");
 	bindings[KCC_WEAPON_NEXT]		= new command_binding((const char *)tongue_menu[T_MENU_KCC_WEAPON_NEXT],	"weapnext");

@@ -550,6 +550,8 @@ void Key_WriteBindings (FILE *f)
 	for (i=0 ; i<256 ; i++)
 		if (keybindings[i] && keybindings[i][0])
 			fprintf (f, "bind \"%s\" \"%s\"\n", Key_KeynumToString(i), keybindings[i]);
+		else if (i >= K_JOY1 && i <= K_AUX32 && keybindings[i])
+			fprintf (f, "unbind \"%s\"\n", Key_KeynumToString(i));
 }
 
 

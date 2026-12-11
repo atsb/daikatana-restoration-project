@@ -596,7 +596,7 @@ static int DKNeuralTrainer_Evaluate(const dk_neural_trainer_options_t *options,
 
 static void DKNeuralTrainer_PrintUsage(const char *programName)
 {
-    printf("Daikatana tactical decision trainer (pure C)\n\n");
+    printf("Daikatana tactical decision trainer\n\n");
     printf("Usage:\n");
     printf("  %s --input <dataset.dkt> --output <model.bin> [options]\n\n", programName);
     printf("Options:\n");

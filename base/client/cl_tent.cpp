@@ -5617,6 +5617,10 @@ void TempEvent_KickView(void)
     //if(!thirdPersonView)//NSS[10/25/99]:thirdperson view is always set... commented out until I can figure out why and how to fix it.
     //{
         
+        float kick = fabsf(g_KickView.vecKickAngles.x) + fabsf(g_KickView.vecKickAngles.y)
+                   + fabsf(g_KickView.vecKickAngles.z);
+        if (kick > 0.0f)
+            IN_GamepadRumble(0.12f, 0.2f + 0.08f * kick, 85);
         g_KickView.fFOV = fFOV;
         g_KickView.iKickVelocityTo = iKickVelocityTo;
         g_KickView.iKickVelocityReturn = iKickVelocityReturn;

@@ -203,6 +203,8 @@ void *button_font = NULL;
 
 //the main menu object.
 static CMenuMain menu;
+extern bool joy_waiting_for_button;
+bool DKM_CapturingPad() { return menu.InJoystickMenu() && joy_waiting_for_button; }
 
 //the area of the screen covered by the buttons can be represented by a parallelogram.
 //all are normalized to 640x480
